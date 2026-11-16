@@ -1,9 +1,17 @@
-# VisionX 
+<h1 align="center"><strong>VisionX </strong></h1>
 
-> Dual-Model Vision Pipeline & AI Environmental Assistant
+![VisionX landing page](https://github.com/user-attachments/assets/ad044e97-f91a-4e0b-9ebd-3e0dabec8bc7)
 
-VisionX is an enterprise-grade computer vision and conversational AI platform designed to eliminate municipal recycling contamination. It features a real-time **dual-model vision pipeline** (Ultralytics Person Detection + Roboflow Pretrained Waste Detection), an **object-aware Strands conversational agent**, and local on-device **speech-to-text transcription powered by Cactus Compute Whistle**.
- 
+<p align="center">
+  VisionX is an enterprise-grade computer vision and conversational AI platform designed to eliminate municipal recycling contamination. It features a real-time dual-model vision pipeline (Ultralytics Person Detection + Roboflow Pretrained Waste Detection), an object-aware Strands conversational agent, and local on-device speech-to-text transcription powered by Cactus Compute Whistle.
+</p>
+</div>
+
+<div align="center">
+  
+
+</div>
+
 ---
 
 ## 🏗️ System Architecture
