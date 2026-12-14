@@ -8,7 +8,7 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const hash = window.location.hash;
 
     // Check pathname first
-    const knownPaths = ['/scan', '/login', '/register', '/verify-otp'];
+    const knownPaths = ['/scan'];
     for (const p of knownPaths) {
       if (path === p || path.startsWith(p + '/')) {
         return p;

@@ -33,8 +33,6 @@ from backend.knowledge.waste_knowledge import WASTE_KNOWLEDGE_BASE
 from backend.services.detection_pipeline import run_detection_pipeline
 from backend.services.transcription import transcribe_audio_clip
 from backend.agent.strands_agent import execute_agent_chat
-from backend.database import init_db, check_database_health
-from backend.routes.auth import router as auth_router
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("visionx.server")
@@ -42,18 +40,9 @@ logger = logging.getLogger("visionx.server")
 # Initialize FastAPI App
 app = FastAPI(
     title="VisionX Dual-Model Waste & Person Vision API",
-    description="Live dual-model object detection, Strands conversational agent, Whistle voice transcription, and MySQL Auth",
+    description="Live dual-model object detection, Strands conversational agent, and Whistle voice transcription",
     version="2.0.0"
 )
-
-# Initialize MySQL Database Schema on startup
-@app.on_event("startup")
-def on_startup():
-    try:
-        init_db()
-        logger.info("VisionX database schema initialized.")
-    except Exception as e:
-        logger.warning(f"Database schema init warning (MySQL may be offline): {e}")
 
 # Enable CORS with credentials for local Vite development, Render, and Vercel deployments
 allowed_origins = [config.FRONTEND_ORIGIN] if config.FRONTEND_ORIGIN else []
@@ -65,9 +54,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-# Mount Authentication Router
-app.include_router(auth_router)
 
 
 @app.get("/api/health")
@@ -111,7 +97,6 @@ async def health_check():
                 "status": "ready" if grok_configured else "fallback_active"
             }
         },
-        "database": check_database_health(),
         "default_conf_threshold": 0.18
     }
 

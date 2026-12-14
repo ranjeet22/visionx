@@ -104,13 +104,8 @@ export const Footer: React.FC = () => {
             </ul>
           </div>
 
-          {/* Back to top & Dev Notice */}
+          {/* Back to top & Notice */}
           <div className="footer-col-status">
-            <h4 className="footer-heading">Status</h4>
-            <div className="footer-status-box">
-              <span className="status-indicator-live" />
-              <span>Production Ready (YOLO &amp; Strands Live)</span>
-            </div>
             <p className="footer-disclaimer">
               Real-time object detection and grounded waste segregation intelligence powered by live YOLO11n computer vision and Strands Agents.
             </p>
